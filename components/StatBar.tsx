@@ -43,7 +43,7 @@ function Counter({
   }, [active, value]);
 
   return (
-    <span className="font-heading text-4xl text-gold sm:text-5xl">
+    <span className="font-heading text-4xl text-navy sm:text-5xl">
       {count}
       {suffix}
     </span>
@@ -55,24 +55,27 @@ export default function StatBar({ items }: StatBarProps) {
   const inView = useInView(ref, { once: true, amount: 0.35 });
 
   return (
-    <div ref={ref} className="grid gap-px overflow-hidden rounded-[28px] bg-white/10 lg:grid-cols-4">
+    <div
+      ref={ref}
+      className="overflow-hidden rounded-ui border border-line bg-white lg:grid lg:grid-cols-4"
+    >
       {items.map((item, index) => (
         <motion.div
           key={`${item.label}-${index}`}
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.55, delay: index * 0.08 }}
-          className="bg-white/5 px-6 py-10 text-center"
+          transition={{ duration: 0.45, delay: index * 0.05 }}
+          className="border-b border-line px-6 py-10 text-center last:border-b-0 lg:border-b-0 lg:border-r last:lg:border-r-0"
         >
           {typeof item.value === "number" ? (
             <Counter active={inView} value={item.value} suffix={item.suffix} />
           ) : (
-            <span className="font-heading text-3xl text-gold sm:text-4xl">
+            <span className="font-heading text-3xl text-navy sm:text-4xl">
               {item.textValue}
             </span>
           )}
-          <p className="mt-4 text-sm uppercase tracking-[0.22em] text-white/72">
+          <p className="mt-4 text-sm uppercase tracking-[0.22em] text-charcoal/56">
             {item.label}
           </p>
         </motion.div>

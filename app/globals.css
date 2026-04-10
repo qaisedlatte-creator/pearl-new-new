@@ -3,78 +3,117 @@
 @tailwind utilities;
 
 :root {
-  --background: #f8f9fa;
-  --foreground: #374151;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-inter), sans-serif;
+  --color-navy: 0 31 63;
+  --color-royal-blue: 30 58 138;
+  --color-sky-blue: 96 165 250;
+  --color-pearl-white: 255 255 255;
+  --color-mist: 244 247 251;
+  --color-charcoal: 55 65 81;
+  --color-line: 215 223 235;
+  --background: rgb(var(--color-pearl-white));
+  --foreground: rgb(var(--color-charcoal));
 }
 
 @layer base {
+  * {
+    @apply border-line;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-inter), sans-serif;
+    overflow-x: hidden;
+  }
+
   h1,
   h2,
   h3,
   h4 {
-    font-family: var(--font-playfair), serif;
+    font-family: var(--font-cormorant), serif;
     letter-spacing: -0.03em;
   }
 
   ::selection {
-    background: rgba(212, 175, 55, 0.24);
-    color: #001f3f;
+    background: rgba(96, 165, 250, 0.24);
+    color: rgb(var(--color-navy));
   }
 }
 
 @layer components {
   .section-shell {
-    @apply mx-auto max-w-7xl px-6 sm:px-8 lg:px-12;
+    @apply mx-auto max-w-content px-6 sm:px-8 lg:px-12;
+  }
+
+  .section-space {
+    @apply py-24 md:py-32;
   }
 
   .eyebrow {
-    @apply text-xs uppercase tracking-[0.34em] text-teal;
+    @apply text-xs uppercase tracking-[0.3em] text-royal-blue;
+    opacity: 0.72;
+  }
+
+  .section-title {
+    @apply mt-4 max-w-3xl text-4xl text-navy sm:text-5xl;
+  }
+
+  .body-copy {
+    @apply text-[17px] leading-[1.75] text-charcoal;
+    opacity: 0.82;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center rounded-full bg-gold px-6 py-3.5 text-sm font-medium tracking-[0.14em] text-navy transition duration-300 hover:-translate-y-0.5 hover:shadow-glow;
+    @apply inline-flex h-12 items-center justify-center rounded-ui bg-royal-blue px-6 text-sm font-medium tracking-[0.01em] text-white transition duration-150 hover:-translate-y-0.5 hover:bg-navy hover:shadow-hover;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center rounded-full border border-white/40 px-6 py-3.5 text-sm font-medium tracking-[0.14em] text-white transition duration-300 hover:border-white hover:bg-white/10;
+    @apply inline-flex h-12 items-center justify-center rounded-ui border border-line bg-transparent px-6 text-sm font-medium tracking-[0.01em] text-navy transition duration-150 hover:-translate-y-0.5 hover:border-royal-blue hover:text-royal-blue;
+  }
+
+  .site-card {
+    @apply rounded-ui border border-line bg-white shadow-panel transition duration-150 hover:-translate-y-1 hover:shadow-hover;
+  }
+
+  .text-link {
+    @apply relative inline-flex w-fit items-center gap-2 text-sm font-medium text-navy transition duration-150 hover:text-royal-blue;
+  }
+
+  .text-link::after {
+    content: "";
+    @apply absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-royal-blue transition-transform duration-150;
+  }
+
+  .text-link:hover::after {
+    @apply scale-x-100;
+  }
+
+  .nav-link {
+    @apply relative py-2 text-sm text-charcoal transition duration-150 hover:text-navy;
+    opacity: 0.78;
+  }
+
+  .nav-link::after {
+    content: "";
+    @apply absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-royal-blue transition-transform duration-150;
+  }
+
+  .nav-link:hover::after,
+  .nav-link-active::after {
+    @apply scale-x-100;
+  }
+
+  .nav-link-active {
+    opacity: 1;
   }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
-  }
-}
-
-.hero-map-overlay {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 72px 72px;
-}
-
-.hero-scroll-indicator {
-  animation: rise-fall 2.4s ease-in-out infinite;
-}
-
-@keyframes rise-fall {
-  0%,
-  100% {
-    transform: translateY(0);
-    opacity: 0.75;
-  }
-  50% {
-    transform: translateY(7px);
-    opacity: 1;
   }
 }

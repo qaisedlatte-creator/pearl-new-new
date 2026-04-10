@@ -8,22 +8,27 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        navy: "#001F3F",
-        "sky-blue": "#60A5FA",
-        "royal-blue": "#1E3A8A",
-        gold: "#D4AF37",
-        "pearl-white": "#F8F9FA",
-        beige: "#F5F5DC",
-        charcoal: "#374151",
-        teal: "#0F766E",
+        navy: "rgb(var(--color-navy) / <alpha-value>)",
+        "royal-blue": "rgb(var(--color-royal-blue) / <alpha-value>)",
+        "sky-blue": "rgb(var(--color-sky-blue) / <alpha-value>)",
+        "pearl-white": "rgb(var(--color-pearl-white) / <alpha-value>)",
+        mist: "rgb(var(--color-mist) / <alpha-value>)",
+        charcoal: "rgb(var(--color-charcoal) / <alpha-value>)",
+        line: "rgb(var(--color-line) / <alpha-value>)",
       },
       fontFamily: {
-        heading: ["var(--font-playfair)", "serif"],
-        body: ["var(--font-inter)", "sans-serif"],
+        heading: ["var(--font-cormorant)", "serif"],
+        body: ["var(--font-dm-sans)", "sans-serif"],
       },
       boxShadow: {
-        panel: "0 20px 60px rgba(0, 31, 63, 0.08)",
-        glow: "0 10px 30px rgba(212, 175, 55, 0.16)",
+        panel: "0 24px 64px rgba(0, 31, 63, 0.08)",
+        hover: "0 28px 72px rgba(0, 31, 63, 0.12)",
+      },
+      maxWidth: {
+        content: "1200px",
+      },
+      borderRadius: {
+        ui: "12px",
       },
     },
   },

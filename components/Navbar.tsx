@@ -30,15 +30,15 @@ export default function Navbar() {
       className={`sticky top-0 z-50 transition-all duration-300 ${
         transparent
           ? "bg-transparent"
-          : "border-b border-white/10 bg-navy/95 shadow-panel backdrop-blur-xl"
+          : "border-b border-line/80 bg-white/92 shadow-panel backdrop-blur-xl"
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 sm:px-8 lg:px-12">
+      <div className="section-shell flex items-center justify-between py-6">
         <Link href="/" className="flex flex-col">
-          <span className="font-heading text-2xl tracking-[0.18em] text-gold">
+          <span className="font-heading text-[30px] leading-none tracking-[-0.03em] text-navy">
             Pearl Imperial
           </span>
-          <span className="text-[0.62rem] uppercase tracking-[0.32em] text-white/65">
+          <span className="mt-1 text-[10px] uppercase tracking-[0.28em] text-charcoal/46">
             General Trading LLC
           </span>
         </Link>
@@ -50,11 +50,7 @@ export default function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`text-sm font-medium tracking-[0.16em] transition ${
-                  active
-                    ? "text-gold"
-                    : "text-white/82 hover:text-white"
-                }`}
+                className={`nav-link ${active ? "nav-link-active text-navy" : ""}`}
               >
                 {item.label}
               </Link>
@@ -68,7 +64,7 @@ export default function Navbar() {
         <button
           type="button"
           onClick={() => setOpen((value) => !value)}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white md:hidden"
+          className="inline-flex h-12 w-12 items-center justify-center rounded-ui border border-line text-navy md:hidden"
           aria-label="Toggle menu"
           aria-expanded={open}
         >
@@ -79,35 +75,60 @@ export default function Navbar() {
       <AnimatePresence>
         {open ? (
           <motion.div
-            initial={{ opacity: 0, y: -14 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="border-t border-white/10 bg-navy md:hidden"
+            className="fixed inset-0 bg-white md:hidden"
           >
-            <div className="mx-auto flex max-w-7xl flex-col gap-1 px-6 py-4 sm:px-8">
+            <div className="section-shell flex min-h-screen flex-col justify-between py-6">
+              <div className="flex items-center justify-between">
+                <Link href="/" className="flex flex-col">
+                  <span className="font-heading text-[30px] leading-none tracking-[-0.03em] text-navy">
+                    Pearl Imperial
+                  </span>
+                  <span className="mt-1 text-[10px] uppercase tracking-[0.28em] text-charcoal/46">
+                    General Trading LLC
+                  </span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  className="inline-flex h-12 w-12 items-center justify-center rounded-ui border border-line text-navy"
+                  aria-label="Close menu"
+                >
+                  <X size={20} />
+                </button>
+              </div>
+
+              <div className="flex flex-col gap-6">
               {navItems.map((item) => {
                 const active = pathname === item.href;
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`rounded-2xl px-4 py-3 text-sm tracking-[0.12em] transition ${
+                    className={`border-b border-line py-4 text-[32px] font-heading leading-none tracking-[-0.03em] ${
                       active
-                        ? "bg-white/10 text-gold"
-                        : "text-white/82 hover:bg-white/5 hover:text-white"
+                        ? "text-royal-blue"
+                        : "text-navy"
                     }`}
                   >
                     {item.label}
                   </Link>
                 );
               })}
+              </div>
+
+              <div className="space-y-4 border-t border-line pt-8">
+                <p className="text-sm leading-7 text-charcoal/66">{company.tagline}</p>
               <a
                 href={`tel:${company.phones[0]}`}
-                className="mt-2 rounded-2xl border border-gold/40 px-4 py-3 text-center text-sm tracking-[0.12em] text-gold"
+                  className="btn-primary w-full"
               >
                 Call Now
               </a>
+              </div>
             </div>
           </motion.div>
         ) : null}

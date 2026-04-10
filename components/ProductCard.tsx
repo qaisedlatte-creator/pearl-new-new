@@ -23,28 +23,26 @@ export default function ProductCard({
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.7 }}
-        className="group overflow-hidden rounded-[28px] border border-white/10 bg-navy text-white shadow-panel transition hover:-translate-y-1 hover:border-gold/60"
+        transition={{ duration: 0.45 }}
+        className="site-card group overflow-hidden"
       >
-        <div className="relative h-60 overflow-hidden">
+        <div className="relative aspect-[4/5] overflow-hidden bg-mist">
           <Image
             src={product.image}
             alt={product.name}
             fill
+            quality={90}
             sizes="(max-width: 768px) 100vw, 25vw"
-            className="object-cover transition duration-700 group-hover:scale-105"
+            className="object-cover transition duration-300 group-hover:scale-[1.02]"
           />
         </div>
-        <div className="space-y-4 p-6">
-          <h3 className="font-heading text-2xl text-pearl-white">
-            {product.name}
-          </h3>
-          <p className="text-sm leading-7 text-white/72">{product.teaser}</p>
-          <Link
-            href="/products"
-            className="inline-flex items-center gap-2 text-sm tracking-[0.14em] text-gold transition hover:gap-3"
-          >
-            View All <ArrowRight size={16} />
+        <div className="flex min-h-[208px] flex-col justify-between p-6">
+          <div>
+            <h3 className="text-[32px] leading-none text-navy">{product.name}</h3>
+            <p className="mt-4 text-sm leading-7 text-charcoal/72">{product.teaser}</p>
+          </div>
+          <Link href="/products" className="text-link mt-6">
+            View details <ArrowRight size={16} />
           </Link>
         </div>
       </motion.article>
@@ -56,38 +54,35 @@ export default function ProductCard({
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.75 }}
-      className="overflow-hidden rounded-[32px] border border-navy/8 bg-white shadow-panel"
+      transition={{ duration: 0.45 }}
+      className="site-card overflow-hidden"
     >
-      <div className="grid lg:grid-cols-[1.05fr_1fr]">
-        <div className="relative min-h-[320px]">
+      <div className="grid lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="relative aspect-[4/3] bg-mist lg:aspect-auto lg:min-h-[520px]">
           <Image
             src={product.image}
             alt={product.name}
             fill
-            sizes="(max-width: 1024px) 100vw, 50vw"
+            quality={90}
+            sizes="(max-width: 1024px) 100vw, 45vw"
             className="object-cover"
           />
         </div>
-        <div className="flex flex-col justify-between gap-8 p-8 md:p-10">
-          <div className="space-y-6">
+        <div className="flex flex-col justify-between gap-10 p-8 md:p-10 lg:p-12">
+          <div className="space-y-8">
             <div>
               <p className="eyebrow">Category</p>
-              <h2 className="mt-3 font-heading text-4xl text-navy">
-                {product.name}
-              </h2>
+              <h2 className="mt-4 text-4xl text-navy sm:text-5xl">{product.name}</h2>
             </div>
-            <p className="max-w-xl text-base leading-8 text-charcoal/88">
-              {product.description}
-            </p>
+            <p className="body-copy max-w-xl">{product.description}</p>
 
-            <ul className="grid gap-3 text-sm text-charcoal/88 sm:grid-cols-2">
+            <ul className="grid gap-3 text-sm text-charcoal/82 sm:grid-cols-2">
               {product.items.map((item) => (
                 <li
                   key={item}
-                  className="flex items-center gap-3 rounded-2xl bg-pearl-white px-4 py-3"
+                  className="flex items-center gap-3 rounded-ui border border-line bg-mist px-4 py-3"
                 >
-                  <span className="h-1.5 w-6 bg-gold" />
+                  <span className="h-1.5 w-6 bg-royal-blue" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -101,7 +96,7 @@ export default function ProductCard({
                 {product.origins.map((origin) => (
                   <span
                     key={origin}
-                    className="rounded-full border border-teal/20 bg-teal/8 px-4 py-2 text-sm text-teal"
+                    className="rounded-ui border border-line px-4 py-2 text-sm text-charcoal/72"
                   >
                     {origin}
                   </span>

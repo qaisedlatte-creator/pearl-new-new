@@ -5,7 +5,7 @@ export default function ContactForm() {
     <form
       action="https://formspree.io/f/xeoaqwnv"
       method="POST"
-      className="rounded-[30px] border border-navy/10 bg-white p-7 shadow-panel md:p-9"
+      className="site-card p-8 md:p-10"
     >
       <div className="grid gap-5">
         <div>
@@ -20,7 +20,7 @@ export default function ContactForm() {
             name="name"
             type="text"
             required
-            className="w-full rounded-2xl border border-navy/10 bg-pearl-white px-4 py-3.5 text-sm text-charcoal outline-none transition placeholder:text-charcoal/35 focus:border-gold"
+            className="h-12 w-full rounded-ui border border-line bg-mist px-4 text-sm text-charcoal outline-none transition duration-150 placeholder:text-charcoal/35 focus:border-royal-blue"
             placeholder="Your full name"
           />
         </div>
@@ -36,7 +36,7 @@ export default function ContactForm() {
             name="company"
             type="text"
             required
-            className="w-full rounded-2xl border border-navy/10 bg-pearl-white px-4 py-3.5 text-sm text-charcoal outline-none transition placeholder:text-charcoal/35 focus:border-gold"
+            className="h-12 w-full rounded-ui border border-line bg-mist px-4 text-sm text-charcoal outline-none transition duration-150 placeholder:text-charcoal/35 focus:border-royal-blue"
             placeholder="Company name"
           />
         </div>
@@ -52,7 +52,7 @@ export default function ContactForm() {
             name="phone"
             type="tel"
             required
-            className="w-full rounded-2xl border border-navy/10 bg-pearl-white px-4 py-3.5 text-sm text-charcoal outline-none transition placeholder:text-charcoal/35 focus:border-gold"
+            className="h-12 w-full rounded-ui border border-line bg-mist px-4 text-sm text-charcoal outline-none transition duration-150 placeholder:text-charcoal/35 focus:border-royal-blue"
             placeholder="+971..."
           />
         </div>
@@ -68,7 +68,7 @@ export default function ContactForm() {
             name="message"
             rows={5}
             required
-            className="w-full rounded-2xl border border-navy/10 bg-pearl-white px-4 py-3.5 text-sm text-charcoal outline-none transition placeholder:text-charcoal/35 focus:border-gold"
+            className="w-full rounded-ui border border-line bg-mist px-4 py-3.5 text-sm text-charcoal outline-none transition duration-150 placeholder:text-charcoal/35 focus:border-royal-blue"
             placeholder="Tell us about your sourcing or trading requirement."
           />
         </div>
