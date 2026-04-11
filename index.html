@@ -2281,104 +2281,6 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 </section>
 
 
-<!-- inside starts -->
-<section class="Inside section" id="blog">
-    <div class="container">
-        <h2>Inside Stories</h2>
-        <div class="swiper inside-slider">
-            <div class="swiper-wrapper">
-                                
-                    
-                        <div class="swiper-slide">
-                            <a href="blog/pulses-a-superfood-for-your-health-and-the-planet/index.html">
-                                <div class="slider-wrapper d-flex">
-                                    <div class="left">
-                                        <img src="wp-content/uploads/2024/04/pulses.webp"
-                                            alt="Pulses: A Superfood for Your Health and the Planet " width="735" height="443">
-                                    </div>
-                                    <div class="right">
-                                        <div class="text-wrap">
-                                            <h3>
-                                                Pulses: A Superfood for Your Health and the Planet                                             </h3>
-                                            <p>
-                                                Pulses have been an important part of diets around the world for centuries. Be it in your salads, soups or curries, pulses are versatile ingredients that add not just protein but also flavour, texture and colour to almost any dish. It is an affordable and accessible food source in every household.&nbsp;&nbsp;
-
-
-
-...                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
-                        
-                        <div class="swiper-slide">
-                            <a href="blog/crop-tour-to-jaipur-india/index.html">
-                                <div class="slider-wrapper d-flex">
-                                    <div class="left">
-                                        <img src="wp-content/uploads/2024/02/jaipur-crop-tour.webp"
-                                            alt="Crop Tour to Jaipur, India" width="735" height="443">
-                                    </div>
-                                    <div class="right">
-                                        <div class="text-wrap">
-                                            <h3>
-                                                Crop Tour to Jaipur, India                                            </h3>
-                                            <p>
-                                                The team at Pearl Imperial went on a crop tour to Jaipur India organized by NAFED. As per the plan the trip started from Delhi to Jaipur accompanied by two members from NAFED – Mr. Vikas Singh (Delhi Office) and Mr. Parag (Rajasthan Office).&nbsp;
-
-
-
-Upon reaching the outskirts of Jaipur, the team visited the town of Bas...                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
-                        
-                        <div class="swiper-slide">
-                            <a href="blog/participating-at-cop28-dubai-in-the-debate-on-global-pulses-consumption/index.html">
-                                <div class="slider-wrapper d-flex">
-                                    <div class="left">
-                                        <img src="wp-content/uploads/2024/02/COP28.webp"
-                                            alt="Participating at COP28, Dubai in the Debate on Global Pulses Consumption" width="735" height="443">
-                                    </div>
-                                    <div class="right">
-                                        <div class="text-wrap">
-                                            <h3>
-                                                Participating at COP28, Dubai in the Debate on Global Pulses Consumption                                            </h3>
-                                            <p>
-                                                As the Executive Vice President of the Global Pulse Confederation (GPC) and Director of Pearl Imperial General Trading LLC, Atheeqe Ansari had the opportunity to share his views at COP28 UAE on the 'Supply vs Demand' debate on global pulse consumption. In the panel discussion, at the Global Pulse Confederation (GPC), he highligh...                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
-                        
-                        <div class="swiper-slide">
-                            <a href="blog/participation-in-pulses-2024-event-new-delhi/index.html">
-                                <div class="slider-wrapper d-flex">
-                                    <div class="left">
-                                        <img src="wp-content/uploads/2024/02/Atheeqe-at-Pulses-2024-Event_-New-Delhi.webp"
-                                            alt="Participation in Pulses 2024 Event, New Delhi" width="735" height="443">
-                                    </div>
-                                    <div class="right">
-                                        <div class="text-wrap">
-                                            <h3>
-                                                Participation in Pulses 2024 Event, New Delhi                                            </h3>
-                                            <p>
-                                                Atheeqe Ansari, Executive Vice President of the Global Pulse Confederation (GPC) and Director of Pearl Imperial General Trading LLC participated in ‘Pulses 2024’ (an event by GPC and NAFED) from February 14-17, 2024 at the Taj Palace Hotel in New Delhi, India. The event brought together government representatives, industry l...                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
-                        
-            </div>
-            <div class="swiper-pagination"></div>
-        </div>
-    </div>
-</section>
-<!-- inside ends -->
 
 
 <footer>
@@ -2414,8 +2316,7 @@ Import, Export, Procurement &amp; Distribution                        </p>
                             <li class="title header-about-scroll"><a href="about-us/index.html">About Us</a></li>
                             <li class="title header-service-scroll"><a href="services/index.html">Services</a></li>
                             <li class="title"><a href="contact-us/index.html">Contact Us</a></li>
-                            <li class="title header-blog-scroll"><a href="blog/index.html">Inside Stories</a></li>
-                        </ul>
+                            </ul>
                     </div>
                     <div class="col-3">
                         <h5>Get in Touch</h5>
@@ -2612,8 +2513,6 @@ const a=JSON.parse(document.getElementById("wp-emoji-settings").textContent),o=(
         scrollto(".header-about-scroll", "#about_us")
         scrollto(".header-product-scroll", "#products")
         scrollto(".header-service-scroll", "#services")
-        scrollto(".header-blog-scroll", "#blog")
- 
         function scrollto(clicked, goto) {
             $(clicked).click(function () {
                 if ($('mobile-navigation .nav-mob').has("active")) {
@@ -2668,12 +2567,7 @@ jQuery(window).on("scroll", function() {
 //  scroll top ends
  </script>
 <script>
-    var swiper = new Swiper(".inside-slider", {
-        pagination: {
-            el: ".swiper-pagination",
-            clickable: true
-        },
-    });
+    
 </script>
 <script>
     jQuery(document).ready(function ($) {
